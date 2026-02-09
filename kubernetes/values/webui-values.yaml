@@ -1,0 +1,48 @@
+# webui-values.yaml
+# helm upgrade frontend open-webui/open-webui -f kubernetes/values/webui-values.yaml
+
+image:
+  tag: main # Gets the latest features
+
+# 1. The "Default" Connection
+# We point this to "The Coder" service automatically.
+# You will add "The Writer" manually in the UI (instructions below).
+env:
+  - name: OLLAMA_BASE_URL
+    value: "http://ollama-coder:11434"
+
+# 2. Public Access
+# This gives you a URL to open in your browser.
+service:
+  type: LoadBalancer
+  port: 80
+  containerPort: 8080
+
+# 3. Save your Chat History
+# This ensures your conversations aren't deleted if the pod restarts.
+persistence:
+  enabled: true
+  size: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClass: "gp2"
+
+# 4. Disable Ollama since we already set it up with writer/coder
+# This prevents the WebUI from trying to start its own Ollama instance.
+ollama:
+  enabled: false
+
+# 5. Disable Pipelines because we don't need them
+# Pipelines are for advanced workflows, not needed here.
+pipelines:
+  enabled: false
+
+# 6. We must set resource limits
+# The WebUI is lightweight, so we can use minimal resources.
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "200m"
+  limits:
+    memory: "1024Mi"
+    cpu: "1000m"

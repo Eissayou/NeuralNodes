@@ -1,0 +1,33 @@
+# ollama-writer.yaml
+# helm upgrade ollama-writer ollama-helm/ollama -f ollama-writer.yaml
+
+# 1. Name Override
+# We name this "writer" so it doesn't conflict with the coder.
+fullnameOverride: "ollama-writer"
+
+image:
+  repository: ollama/ollama
+  tag: latest
+
+# 2. Storage
+persistentVolume:
+  enabled: true
+  size: 20Gi
+  storageClass: "gp2"
+
+# 3. Resource "Hogging"
+# By requesting 4GB, we ensure no other AI can fit on this node.
+# It forces the cluster to use Node #2 exclusively for this.
+resources:
+  requests:
+    memory: "4Gi"
+    cpu: "1000m"
+  limits:
+    memory: "6Gi"
+    cpu: "2000m"
+
+# 4. Networking
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 11434
