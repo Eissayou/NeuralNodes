@@ -4,12 +4,12 @@
 image:
   tag: main # Gets the latest features
 
-# 1. The "Default" Connection
-# We point this to "The Coder" service automatically.
-# You will add "The Writer" manually in the UI (instructions below).
+# 1. Set Default Ollama Connection
+# This sets the primary Ollama API endpoint on first startup.
+# Additional connections (like Writer) must be added manually in the UI.
 env:
   - name: OLLAMA_BASE_URL
-    value: "http://ollama-coder:11434"
+    value: "http://ollama-coder:80"
 
 # 2. Public Access
 # This gives you a URL to open in your browser.
