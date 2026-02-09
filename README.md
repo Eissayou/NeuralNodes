@@ -186,14 +186,18 @@ kubectl get svc frontend-open-webui
 
 Copy the `EXTERNAL-IP` value and open it in your browser. It may take a few minutes for the LoadBalancer to provision.
 
-### 10. Connect the Writer Model in the UI
+### 10. Set Up the Web Interface
 
-The WebUI automatically connects to the Coder instance. To add the Writer:
-
-1. Open the WebUI in your browser
-2. Go to **Admin Settings** → **Connections**
-3. Add a new Ollama connection: `http://ollama-writer:11434`
-4. Save — both models will now appear in the model dropdown
+1. Open the `EXTERNAL-IP` URL in your browser
+2. **Create an admin account** — the first user to sign up becomes the admin
+3. **Add the Writer connection:**
+   - Go to **Settings** → **Connections** → **Ollama API**
+   - Click **+** to add a new connection
+   - Enter URL: `http://ollama-writer:80`
+   - Make sure the connection type is **local**
+   - Save
+4. Both models will now appear in the model dropdown
+5. If the coder model doesnt appear, do the same steps 1-4 but with the url `http://ollama-coder:80`
 
 ---
 
