@@ -41,7 +41,7 @@ A cost-optimized, self-hosted AI platform running multiple [Ollama](https://olla
 ├── kubernetes/
 │   └── values/                 # Helm values files
 │       ├── ollama-coder.yaml   # Ollama instance for coding tasks
-│       ├── .yaml  # Ollama instance for writing tasks
+│       ├── ollama-writer.yaml  # Ollama instance for writing tasks
 │       └── webui-values.yaml   # Open WebUI frontend
 └── README.md
 ```
@@ -149,7 +149,7 @@ cd kubernetes/values
 helm install coder ollama-helm/ollama -f ollama-coder.yaml
 
 # Deploy the Writer instance (Node 2)
-helm install  ollama-helm/ollama -f .yaml
+helm install writer ollama-helm/ollama -f ollama-writer.yaml
 ```
 
 Verify both pods are running:
