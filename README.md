@@ -238,7 +238,7 @@ To destroy all resources and stop AWS charges:
 ```bash
 # 1. Remove Helm releases
 helm uninstall coder
-helm uninstall ollama-writer
+helm uninstall writer
 helm uninstall frontend
 
 # 2. Delete persistent volume claims
