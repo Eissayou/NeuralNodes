@@ -41,7 +41,7 @@ A cost-optimized, self-hosted AI platform running multiple [Ollama](https://olla
 ├── kubernetes/
 │   └── values/                 # Helm values files
 │       ├── ollama-coder.yaml   # Ollama instance for coding tasks
-│       ├── ollama-writer.yaml  # Ollama instance for writing tasks
+│       ├── .yaml  # Ollama instance for writing tasks
 │       └── webui-values.yaml   # Open WebUI frontend
 └── README.md
 ```
@@ -149,7 +149,7 @@ cd kubernetes/values
 helm install coder ollama-helm/ollama -f ollama-coder.yaml
 
 # Deploy the Writer instance (Node 2)
-helm install ollama-writer ollama-helm/ollama -f ollama-writer.yaml
+helm install  ollama-helm/ollama -f .yaml
 ```
 
 Verify both pods are running:
@@ -207,7 +207,7 @@ After modifying any values file, apply changes with `helm upgrade`:
 
 ```bash
 helm upgrade coder ollama-helm/ollama -f kubernetes/values/ollama-coder.yaml
-helm upgrade ollama-writer ollama-helm/ollama -f kubernetes/values/ollama-writer.yaml
+helm upgrade writer ollama-helm/ollama -f kubernetes/values/ollama-writer.yaml
 helm upgrade frontend open-webui/open-webui -f kubernetes/values/webui-values.yaml
 ```
 
@@ -306,7 +306,7 @@ aws eks update-kubeconfig --name genai-cluster --region us-west-2
 # 3. Redeploy all services
 cd ../kubernetes/values
 helm install coder ollama-helm/ollama -f ollama-coder.yaml
-helm install ollama-writer ollama-helm/ollama -f ollama-writer.yaml
+helm install writer ollama-helm/ollama -f ollama-writer.yaml
 helm install frontend open-webui/open-webui -f webui-values.yaml
 
 # 4. Re-pull AI models
